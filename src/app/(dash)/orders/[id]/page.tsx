@@ -24,7 +24,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
 
   return (
     <>
-      <Link href="/orders" className="mb-6 inline-block text-[0.7rem] uppercase tracking-[0.18em] text-ash hover:text-bone">
+      <Link href="/orders" className="mb-6 inline-block text-[0.7rem] uppercase tracking-[0.18em] text-ash hover:text-ink">
         ← All orders
       </Link>
 
@@ -38,7 +38,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
         <Panel className="table-scroll h-fit">
           <table className="w-full min-w-[32rem] text-left text-[0.9rem]">
             <thead>
-              <tr className="border-b border-white/10">
+              <tr className="border-b border-line">
                 <Th>Piece</Th>
                 <Th className="text-right">Unit</Th>
                 <Th className="text-right">Qty</Th>
@@ -47,14 +47,14 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
             </thead>
             <tbody>
               {order.items.map((item, index) => (
-                <tr key={`${order.id}-${index}`} className="border-b border-white/6">
+                <tr key={`${order.id}-${index}`} className="border-b border-line">
                   <Td>
-                    <span className="text-bone">{item.name}</span>
+                    <span className="text-ink">{item.name}</span>
                     {item.size && <span className="text-ash"> · {item.size}</span>}
                   </Td>
-                  <Td className="text-right text-muted">{formatPrice(item.unitPrice, order.currency)}</Td>
-                  <Td className="text-right text-muted">{item.quantity}</Td>
-                  <Td className="text-right text-bone">{formatPrice(item.lineTotal, order.currency)}</Td>
+                  <Td className="text-right text-stone">{formatPrice(item.unitPrice, order.currency)}</Td>
+                  <Td className="text-right text-stone">{item.quantity}</Td>
+                  <Td className="text-right text-ink">{formatPrice(item.lineTotal, order.currency)}</Td>
                 </tr>
               ))}
             </tbody>
@@ -63,21 +63,21 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
                 <Td className="text-ash" />
                 <Td className="text-ash" />
                 <Td className="text-right text-ash">Subtotal</Td>
-                <Td className="text-right text-bone">{formatPrice(order.subtotal, order.currency)}</Td>
+                <Td className="text-right text-ink">{formatPrice(order.subtotal, order.currency)}</Td>
               </tr>
               <tr>
                 <Td className="text-ash" />
                 <Td className="text-ash" />
                 <Td className="text-right text-ash">Delivery</Td>
-                <Td className="text-right text-bone">
+                <Td className="text-right text-ink">
                   {order.shipping === 0 ? "Complimentary" : formatPrice(order.shipping, order.currency)}
                 </Td>
               </tr>
-              <tr className="border-t border-white/10">
+              <tr className="border-t border-line">
                 <Td className="text-ash" />
                 <Td className="text-ash" />
-                <Td className="text-right text-[0.68rem] uppercase tracking-[0.18em] text-muted">Total</Td>
-                <Td className="text-right font-display text-xl text-bone">
+                <Td className="text-right text-[0.68rem] uppercase tracking-[0.18em] text-stone">Total</Td>
+                <Td className="text-right font-display text-xl text-ink">
                   {formatPrice(order.total, order.currency)}
                 </Td>
               </tr>
@@ -87,16 +87,16 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
 
         <div className="space-y-6">
           <Panel className="px-6 py-7">
-            <h2 className="text-xl text-bone">Status</h2>
+            <h2 className="text-xl text-ink">Status</h2>
             <div className="mt-6">
               <OrderStatusControl orderId={order.id} status={order.status} />
             </div>
           </Panel>
 
           <Panel className="px-6 py-7">
-            <h2 className="text-xl text-bone">Delivery</h2>
-            <address className="mt-5 not-italic leading-relaxed text-muted">
-              <span className="block text-bone">{address.fullName}</span>
+            <h2 className="text-xl text-ink">Delivery</h2>
+            <address className="mt-5 not-italic leading-relaxed text-stone">
+              <span className="block text-ink">{address.fullName}</span>
               {address.line1}
               {address.line2 && <><br />{address.line2}</>}
               <br />
@@ -107,21 +107,21 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
               <br />
               {address.country}
             </address>
-            <dl className="mt-6 space-y-3 border-t border-white/10 pt-5 text-[0.88rem]">
+            <dl className="mt-6 space-y-3 border-t border-line pt-5 text-[0.88rem]">
               <div>
                 <dt className="eyebrow">Email</dt>
-                <dd className="mt-1 break-words text-bone">{order.email}</dd>
+                <dd className="mt-1 break-words text-ink">{order.email}</dd>
               </div>
               {order.phone && (
                 <div>
                   <dt className="eyebrow">Telephone</dt>
-                  <dd className="mt-1 text-bone">{order.phone}</dd>
+                  <dd className="mt-1 text-ink">{order.phone}</dd>
                 </div>
               )}
               {order.note && (
                 <div>
                   <dt className="eyebrow">Note</dt>
-                  <dd className="mt-1 text-bone">{order.note}</dd>
+                  <dd className="mt-1 text-ink">{order.note}</dd>
                 </div>
               )}
             </dl>

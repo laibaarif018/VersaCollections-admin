@@ -54,7 +54,7 @@ export function DeleteProductButton({ id, name }: { id: string; name: string }) 
       <button
         type="button"
         onClick={() => setConfirming(false)}
-        className="text-[0.7rem] uppercase tracking-[0.16em] text-ash hover:text-bone"
+        className="text-[0.7rem] uppercase tracking-[0.16em] text-ash hover:text-ink"
       >
         Cancel
       </button>

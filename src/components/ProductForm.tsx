@@ -125,7 +125,7 @@ export function ProductForm({
     <form onSubmit={onSubmit} noValidate className="grid gap-6 lg:grid-cols-[2fr_1fr]">
       <div className="space-y-6">
         <Panel className="space-y-6 px-6 py-7">
-          <h2 className="text-xl text-bone">Details</h2>
+          <h2 className="text-xl text-ink">Details</h2>
 
           <Field id="p-name" label="Name" error={errors.name}>
             <input
@@ -167,7 +167,7 @@ export function ProductForm({
         </Panel>
 
         <Panel className="space-y-6 px-6 py-7">
-          <h2 className="text-xl text-bone">Artwork</h2>
+          <h2 className="text-xl text-ink">Artwork</h2>
           <Field id="p-image" label="Image path" hint="A file in the storefront's /public, e.g. /images/product-nocturne-tote.svg">
             <input id="p-image" className="field" value={form.imageUrl} onChange={(e) => set("imageUrl", e.target.value)} />
           </Field>
@@ -179,7 +179,7 @@ export function ProductForm({
 
       <div className="space-y-6">
         <Panel className="space-y-6 px-6 py-7">
-          <h2 className="text-xl text-bone">Commerce</h2>
+          <h2 className="text-xl text-ink">Commerce</h2>
 
           <Field id="p-price" label="Price" error={errors.price} hint="In whole currency units — stored as cents.">
             <input id="p-price" inputMode="decimal" className="field" value={form.price} onChange={(e) => set("price", e.target.value)} />
@@ -197,7 +197,7 @@ export function ProductForm({
             <select id="p-cat" className="field" value={form.category} onChange={(e) => set("category", e.target.value)}>
               {categories.length === 0 && <option value="">No collections yet</option>}
               {categories.map((category) => (
-                <option key={category.id} value={category.id} className="bg-ink">
+                <option key={category.id} value={category.id} className="bg-surface">
                   {category.name}
                 </option>
               ))}
@@ -215,15 +215,15 @@ export function ProductForm({
               value={form.status}
               onChange={(e) => set("status", e.target.value as ProductStatus)}
             >
-              <option value="draft" className="bg-ink">draft</option>
-              <option value="published" className="bg-ink">published</option>
-              <option value="archived" className="bg-ink">archived</option>
+              <option value="draft" className="bg-surface">draft</option>
+              <option value="published" className="bg-surface">published</option>
+              <option value="archived" className="bg-surface">archived</option>
             </select>
           </Field>
         </Panel>
 
         <Panel className="space-y-6 px-6 py-7">
-          <h2 className="text-xl text-bone">Attributes</h2>
+          <h2 className="text-xl text-ink">Attributes</h2>
 
           <Field id="p-materials" label="Materials" hint="Comma separated.">
             <input id="p-materials" className="field" value={form.materials} onChange={(e) => set("materials", e.target.value)} />
@@ -252,7 +252,7 @@ export function ProductForm({
           </Button>
           <Link
             href="/products"
-            className="inline-flex min-h-11 items-center border border-white/18 px-5 text-[0.72rem] uppercase tracking-[0.18em] text-bone transition-colors hover:border-gold-light hover:text-gold-light"
+            className="inline-flex min-h-11 items-center border border-black/12 px-5 text-[0.72rem] uppercase tracking-[0.18em] text-ink transition-colors hover:border-gold hover:text-gold-deep"
           >
             Cancel
           </Link>
@@ -272,7 +272,7 @@ function Toggle({
   onChange: (value: boolean) => void;
 }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[0.88rem] text-muted">
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[0.88rem] text-stone">
       <input
         type="checkbox"
         checked={checked}

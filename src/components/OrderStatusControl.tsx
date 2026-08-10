@@ -23,7 +23,7 @@ export function OrderStatusControl({
 
   if (allowed.length === 0) {
     return (
-      <p className="text-[0.88rem] text-muted">
+      <p className="text-[0.88rem] text-stone">
         This order is {formatOrderStatus(status).toLowerCase()}. No further changes are possible.
       </p>
     );

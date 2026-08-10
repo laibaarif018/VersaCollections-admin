@@ -17,8 +17,8 @@ export function PageTitle({
   return (
     <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-3xl text-bone">{title}</h1>
-        {subtitle && <p className="mt-2 text-muted">{subtitle}</p>}
+        <h1 className="text-3xl text-ink">{title}</h1>
+        {subtitle && <p className="mt-2 text-stone">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -28,8 +28,8 @@ export function PageTitle({
 type ButtonVariant = "primary" | "secondary" | "danger";
 
 const BUTTON: Record<ButtonVariant, string> = {
-  primary: "bg-gold text-bone hover:bg-gold-light hover:text-obsidian",
-  secondary: "border border-white/18 text-bone hover:border-gold-light hover:text-gold-light",
+  primary: "bg-gold text-surface hover:bg-gold-deep",
+  secondary: "border border-black/12 text-ink hover:border-gold hover:text-gold-deep",
   danger: "border border-danger/50 text-danger hover:bg-danger/12",
 };
 
@@ -54,8 +54,8 @@ export function Button({
 }
 
 const TONES = {
-  neutral: "border-white/20 text-muted",
-  gold: "border-gold-light/50 text-gold-light",
+  neutral: "border-black/12 text-stone",
+  gold: "border-gold/50 text-gold",
   ok: "border-ok/45 text-ok",
   warn: "border-warn/45 text-warn",
   danger: "border-danger/45 text-danger",
@@ -132,7 +132,7 @@ export function Td({ children, className }: { children?: ReactNode; className?: 
 
 export function EmptyState({ message }: { message: string }) {
   return (
-    <Panel className="px-6 py-16 text-center text-muted">
+    <Panel className="px-6 py-16 text-center text-stone">
       <p>{message}</p>
     </Panel>
   );

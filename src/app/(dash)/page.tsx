@@ -51,19 +51,19 @@ export default async function DashboardPage() {
 
       <section className="mt-12">
         <div className="mb-5 flex items-baseline justify-between">
-          <h2 className="text-2xl text-bone">Recent orders</h2>
-          <Link href="/orders" className="text-[0.7rem] uppercase tracking-[0.18em] text-gold-light hover:text-bone">
+          <h2 className="text-2xl text-ink">Recent orders</h2>
+          <Link href="/orders" className="text-[0.7rem] uppercase tracking-[0.18em] text-gold hover:text-ink">
             All orders →
           </Link>
         </div>
 
         {orders.items.length === 0 ? (
-          <Panel className="px-6 py-14 text-center text-muted">No orders yet.</Panel>
+          <Panel className="px-6 py-14 text-center text-stone">No orders yet.</Panel>
         ) : (
           <Panel className="table-scroll">
             <table className="w-full min-w-[42rem] text-left text-[0.9rem]">
               <thead>
-                <tr className="border-b border-white/10">
+                <tr className="border-b border-line">
                   <Th>Order</Th>
                   <Th>Placed</Th>
                   <Th>Customer</Th>
@@ -73,20 +73,20 @@ export default async function DashboardPage() {
               </thead>
               <tbody>
                 {orders.items.map((order) => (
-                  <tr key={order.id} className="border-b border-white/6 last:border-0">
+                  <tr key={order.id} className="border-b border-line last:border-0">
                     <Td>
-                      <Link href={`/orders/${order.id}`} className="text-bone hover:text-gold-light">
+                      <Link href={`/orders/${order.id}`} className="text-ink hover:text-gold-deep">
                         {order.orderNumber}
                       </Link>
                     </Td>
-                    <Td className="text-muted">{formatDate(order.createdAt)}</Td>
-                    <Td className="text-muted">{order.email}</Td>
+                    <Td className="text-stone">{formatDate(order.createdAt)}</Td>
+                    <Td className="text-stone">{order.email}</Td>
                     <Td>
                       <Badge tone={order.status === "cancelled" ? "danger" : order.status === "pending" ? "warn" : "ok"}>
                         {formatOrderStatus(order.status)}
                       </Badge>
                     </Td>
-                    <Td className="text-right text-bone">{formatPrice(order.total, order.currency)}</Td>
+                    <Td className="text-right text-ink">{formatPrice(order.total, order.currency)}</Td>
                   </tr>
                 ))}
               </tbody>
@@ -102,7 +102,7 @@ function Stat({ label, value, note }: { label: string; value: string; note: stri
   return (
     <Panel className="px-6 py-7">
       <p className="eyebrow">{label}</p>
-      <p className="mt-3 font-display text-3xl text-bone">{value}</p>
+      <p className="mt-3 font-display text-3xl text-ink">{value}</p>
       <p className="mt-2 text-[0.78rem] text-ash">{note}</p>
     </Panel>
   );

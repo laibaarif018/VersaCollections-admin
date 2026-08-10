@@ -39,8 +39,8 @@ export default async function OrdersPage({ searchParams }: PageProps<"/orders">)
             className={
               "inline-flex min-h-11 items-center border px-4 text-[0.68rem] uppercase tracking-[0.16em] transition-colors " +
               (active === filter.value
-                ? "border-gold-light text-gold-light"
-                : "border-white/15 text-muted hover:border-white/35 hover:text-bone")
+                ? "border-gold text-gold"
+                : "border-black/12 text-stone hover:border-black/25 hover:text-ink")
             }
           >
             {filter.label}
@@ -54,7 +54,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/orders">)
         <Panel className="table-scroll">
           <table className="w-full min-w-[48rem] text-left text-[0.9rem]">
             <thead>
-              <tr className="border-b border-white/10">
+              <tr className="border-b border-line">
                 <Th>Order</Th>
                 <Th>Placed</Th>
                 <Th>Customer</Th>
@@ -65,21 +65,21 @@ export default async function OrdersPage({ searchParams }: PageProps<"/orders">)
             </thead>
             <tbody>
               {orders.items.map((order) => (
-                <tr key={order.id} className="border-b border-white/6 last:border-0">
+                <tr key={order.id} className="border-b border-line last:border-0">
                   <Td>
-                    <Link href={`/orders/${order.id}`} className="text-bone hover:text-gold-light">
+                    <Link href={`/orders/${order.id}`} className="text-ink hover:text-gold-deep">
                       {order.orderNumber}
                     </Link>
                   </Td>
-                  <Td className="text-muted">{formatDate(order.createdAt)}</Td>
-                  <Td className="text-muted">{order.email}</Td>
-                  <Td className="text-muted">
+                  <Td className="text-stone">{formatDate(order.createdAt)}</Td>
+                  <Td className="text-stone">{order.email}</Td>
+                  <Td className="text-stone">
                     {order.items.reduce((sum, item) => sum + item.quantity, 0)}
                   </Td>
                   <Td>
                     <Badge tone={statusTone(order.status)}>{formatOrderStatus(order.status)}</Badge>
                   </Td>
-                  <Td className="text-right text-bone">{formatPrice(order.total, order.currency)}</Td>
+                  <Td className="text-right text-ink">{formatPrice(order.total, order.currency)}</Td>
                 </tr>
               ))}
             </tbody>

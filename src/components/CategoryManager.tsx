@@ -78,11 +78,11 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
     <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
       <Panel className="table-scroll h-fit">
         {categories.length === 0 ? (
-          <p className="px-6 py-14 text-center text-muted">No collections yet.</p>
+          <p className="px-6 py-14 text-center text-stone">No collections yet.</p>
         ) : (
           <table className="w-full min-w-[36rem] text-left text-[0.9rem]">
             <thead>
-              <tr className="border-b border-white/10">
+              <tr className="border-b border-line">
                 <Th>Name</Th>
                 <Th>Slug</Th>
                 <Th>Order</Th>
@@ -91,18 +91,18 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
             </thead>
             <tbody>
               {categories.map((category) => (
-                <tr key={category.id} className="border-b border-white/6 last:border-0">
+                <tr key={category.id} className="border-b border-line last:border-0">
                   <Td>
-                    <span className="text-bone">{category.name}</span>
+                    <span className="text-ink">{category.name}</span>
                     <p className="mt-1 max-w-md text-[0.8rem] text-ash">{category.description}</p>
                   </Td>
-                  <Td className="text-muted">{category.slug}</Td>
-                  <Td className="text-muted">{category.sortOrder}</Td>
+                  <Td className="text-stone">{category.slug}</Td>
+                  <Td className="text-stone">{category.sortOrder}</Td>
                   <Td className="text-right">
                     <button
                       type="button"
                       onClick={() => startEdit(category)}
-                      className="text-[0.7rem] uppercase tracking-[0.16em] text-gold-light hover:text-bone"
+                      className="text-[0.7rem] uppercase tracking-[0.16em] text-gold hover:text-ink"
                     >
                       Edit
                     </button>
@@ -115,7 +115,7 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
       </Panel>
 
       <Panel className="h-fit px-6 py-7">
-        <h2 className="text-xl text-bone">{editingId ? "Edit collection" : "New collection"}</h2>
+        <h2 className="text-xl text-ink">{editingId ? "Edit collection" : "New collection"}</h2>
 
         <form onSubmit={onSubmit} noValidate className="mt-7 space-y-5">
           <Field id="c-name" label="Name" error={fieldError ?? undefined}>

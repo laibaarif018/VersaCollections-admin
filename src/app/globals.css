@@ -2,40 +2,43 @@
 
 /* ==========================================================================
    Versa Collections — admin
-   Same palette as the storefront, but a dense, utilitarian layout. Glass is
-   reserved for the shell; data sits on solid surfaces so tables stay legible.
+   Warm ivory, matching the storefront, but dense and utilitarian. Glass is
+   reserved for the navigation shell; data sits on solid white panels so
+   tables stay legible. Status colours are darkened for contrast on a pale
+   ground — the dark-mode greens and ambers fail WCAG here.
    ========================================================================== */
 @theme {
-  --color-obsidian: #0c0a09;
+  --color-canvas: #fafaf9;
+  --color-surface: #ffffff;
   --color-ink: #1c1917;
-  --color-surface: #17141300;
-  --color-stone: #44403c;
+    --color-stone: #57534e;
   --color-ash: #78716c;
-  --color-bone: #fafaf9;
-  --color-muted: #a8a29e;
+  --color-line: #e7e5e4;
+  --color-gold-deep: #854d0e;
+  --color-gold-soft: #d4a94e;
   --color-gold: #a16207;
-  --color-gold-light: #d4a94e;
+  
 
-  --color-ok: #4ade80;
-  --color-warn: #fbbf24;
-  --color-danger: #f87171;
+  --color-ok: #15803d;
+  --color-warn: #a16207;
+  --color-danger: #dc2626;
 
   --font-display: var(--font-bodoni), "Didot", serif;
   --font-body: var(--font-jost), system-ui, sans-serif;
 }
 
 :root {
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --panel: #141110;
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --panel: #ffffff;
 }
 
 * {
-  border-color: var(--glass-border);
+  border-color: var(--color-line);
 }
 
 body {
-  background-color: var(--color-obsidian);
-  color: var(--color-bone);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
   font-family: var(--font-body);
   font-weight: 300;
   font-size: 0.95rem;
@@ -51,25 +54,26 @@ h1, h2, h3 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold-light);
+  outline: 2px solid var(--color-gold);
   outline-offset: 2px;
 }
 
 @utility panel {
   background-color: var(--panel);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 1px 2px -1px rgba(28, 25, 23, 0.07);
 }
 
 /* The one glass surface in the admin: the navigation shell. */
 @utility glass-shell {
-  background-color: rgba(20, 17, 16, 0.82);
+  background-color: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(16px) saturate(1.3);
   -webkit-backdrop-filter: blur(16px) saturate(1.3);
   border-color: var(--glass-border);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-shell { background-color: #141110; }
+  .glass-shell { background-color: #ffffff; }
 }
 
 @utility eyebrow {
@@ -83,16 +87,16 @@ h1, h2, h3 {
 @utility field {
   min-height: 2.75rem;
   width: 100%;
-  border: 1px solid var(--glass-border);
-  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background-color: var(--color-surface);
   padding: 0.55rem 0.85rem;
   font-size: 0.92rem;
-  color: var(--color-bone);
+  color: var(--color-ink);
 }
 
 .field:focus {
   outline: none;
-  border-color: var(--color-gold-light);
+  border-color: var(--color-gold);
 }
 
 .field::placeholder { color: var(--color-ash); }

@@ -21,7 +21,7 @@ export default async function ProductsPage() {
         action={
           <Link
             href="/products/new"
-            className="inline-flex min-h-11 items-center bg-gold px-5 text-[0.72rem] uppercase tracking-[0.18em] text-bone transition-colors hover:bg-gold-light hover:text-obsidian"
+            className="inline-flex min-h-11 items-center bg-gold px-5 text-[0.72rem] uppercase tracking-[0.18em] text-ink transition-colors hover:bg-gold-deep"
           >
             New product
           </Link>
@@ -34,7 +34,7 @@ export default async function ProductsPage() {
         <Panel className="table-scroll">
           <table className="w-full min-w-[54rem] text-left text-[0.9rem]">
             <thead>
-              <tr className="border-b border-white/10">
+              <tr className="border-b border-line">
                 <Th>Name</Th>
                 <Th>Collection</Th>
                 <Th>Line</Th>
@@ -46,9 +46,9 @@ export default async function ProductsPage() {
             </thead>
             <tbody>
               {products.items.map((product) => (
-                <tr key={product.id} className="border-b border-white/6 last:border-0">
+                <tr key={product.id} className="border-b border-line last:border-0">
                   <Td>
-                    <Link href={`/products/${product.id}`} className="text-bone hover:text-gold-light">
+                    <Link href={`/products/${product.id}`} className="text-ink hover:text-gold-deep">
                       {product.name}
                     </Link>
                     <div className="mt-1 flex flex-wrap gap-1.5">
@@ -56,11 +56,11 @@ export default async function ProductsPage() {
                       {product.membershipOnly && <Badge tone="gold">Members</Badge>}
                     </div>
                   </Td>
-                  <Td className="text-muted">{product.category?.name ?? "—"}</Td>
-                  <Td className="text-muted">{product.line || "—"}</Td>
-                  <Td className="text-right text-bone">{formatPrice(product.price, product.currency)}</Td>
+                  <Td className="text-stone">{product.category?.name ?? "—"}</Td>
+                  <Td className="text-stone">{product.line || "—"}</Td>
+                  <Td className="text-right text-ink">{formatPrice(product.price, product.currency)}</Td>
                   <Td className="text-right">
-                    <span className={product.stock === 0 ? "text-danger" : product.stock <= 5 ? "text-warn" : "text-bone"}>
+                    <span className={product.stock === 0 ? "text-danger" : product.stock <= 5 ? "text-warn" : "text-ink"}>
                       {product.stock}
                     </span>
                   </Td>
@@ -73,7 +73,7 @@ export default async function ProductsPage() {
                     <div className="flex justify-end gap-4">
                       <Link
                         href={`/products/${product.id}`}
-                        className="text-[0.7rem] uppercase tracking-[0.16em] text-gold-light hover:text-bone"
+                        className="text-[0.7rem] uppercase tracking-[0.16em] text-gold hover:text-ink"
                       >
                         Edit
                       </Link>

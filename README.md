@@ -32,9 +32,14 @@ gets a 403 on every write regardless of what the UI allows.
 
 ## Layout
 
-Same palette as the storefront, but dense and utilitarian. Glass is confined to
-the navigation shell (`.glass-shell`); data sits on solid `.panel` surfaces so
-tables stay legible. Wide tables scroll inside `.table-scroll`, never the page.
+Same warm ivory palette as the storefront, but dense and utilitarian. Glass is
+confined to the navigation shell (`.glass-shell`); data sits on solid white
+`.panel` surfaces so tables stay legible. Wide tables scroll inside
+`.table-scroll`, never the page.
+
+Status colours are darkened for a pale ground — `ok #15803d`, `warn #a16207`,
+`danger #dc2626`. The bright dark-mode greens and ambers fail contrast on ivory,
+so do not restore them.
 
 ## Pages
 

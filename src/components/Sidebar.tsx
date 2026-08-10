@@ -25,7 +25,7 @@ export function Sidebar({ user }: { user: User }) {
     <aside className="glass-shell sticky top-0 z-40 flex h-auto flex-col border-b lg:h-screen lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
       <div className="px-6 py-6">
         <Link href="/" className="block">
-          <p className="font-display text-[0.95rem] uppercase tracking-[0.34em] text-bone">Versa</p>
+          <p className="font-display text-[0.95rem] uppercase tracking-[0.34em] text-ink">Versa</p>
           <p className="eyebrow mt-1.5">Administration</p>
         </Link>
       </div>
@@ -43,8 +43,8 @@ export function Sidebar({ user }: { user: User }) {
                   className={cn(
                     "flex min-h-11 items-center border-l-2 px-4 text-[0.72rem] uppercase tracking-[0.18em] transition-colors duration-200",
                     active
-                      ? "border-gold-light bg-white/5 text-gold-light"
-                      : "border-transparent text-muted hover:bg-white/4 hover:text-bone",
+                      ? "border-gold bg-gold/8 text-gold"
+                      : "border-transparent text-stone hover:bg-black/4 hover:text-ink",
                   )}
                 >
                   {link.label}
@@ -55,8 +55,8 @@ export function Sidebar({ user }: { user: User }) {
         </ul>
       </nav>
 
-      <div className="border-t border-white/10 px-6 py-5">
-        <p className="truncate text-[0.85rem] text-bone">
+      <div className="border-t border-line px-6 py-5">
+        <p className="truncate text-[0.85rem] text-ink">
           {user.firstName} {user.lastName}
         </p>
         <p className="eyebrow mt-1">{user.role}</p>

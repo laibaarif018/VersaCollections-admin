@@ -52,7 +52,7 @@ export default async function MembersPage() {
       />
 
       <section className="mb-12">
-        <h2 className="mb-5 text-2xl text-bone">Applications</h2>
+        <h2 className="mb-5 text-2xl text-ink">Applications</h2>
 
         {applications.items.length === 0 ? (
           <EmptyState message="No membership applications yet." />
@@ -62,7 +62,7 @@ export default async function MembersPage() {
               <Panel key={application.id} className="px-6 py-6">
                 <div className="flex flex-wrap items-start justify-between gap-5">
                   <div className="min-w-0">
-                    <p className="text-bone">
+                    <p className="text-ink">
                       {application.fullName}{" "}
                       <span className="text-ash">· {application.email}</span>
                     </p>
@@ -70,7 +70,7 @@ export default async function MembersPage() {
                       {TIER_LABEL[application.tier]} · {formatDate(application.createdAt)}
                     </p>
                     {application.message && (
-                      <p className="mt-4 max-w-2xl border-l border-white/12 pl-4 text-[0.88rem] leading-relaxed text-muted">
+                      <p className="mt-4 max-w-2xl border-l border-line pl-4 text-[0.88rem] leading-relaxed text-stone">
                         {application.message}
                       </p>
                     )}
@@ -96,7 +96,7 @@ export default async function MembersPage() {
       </section>
 
       <section>
-        <h2 className="mb-5 text-2xl text-bone">Accounts</h2>
+        <h2 className="mb-5 text-2xl text-ink">Accounts</h2>
 
         {users.items.length === 0 ? (
           <EmptyState message="No accounts yet." />
@@ -104,7 +104,7 @@ export default async function MembersPage() {
           <Panel className="table-scroll">
             <table className="w-full min-w-[38rem] text-left text-[0.9rem]">
               <thead>
-                <tr className="border-b border-white/10">
+                <tr className="border-b border-line">
                   <Th>Name</Th>
                   <Th>Email</Th>
                   <Th>Role</Th>
@@ -114,18 +114,18 @@ export default async function MembersPage() {
               </thead>
               <tbody>
                 {users.items.map((user) => (
-                  <tr key={user.id} className="border-b border-white/6 last:border-0">
-                    <Td className="text-bone">
+                  <tr key={user.id} className="border-b border-line last:border-0">
+                    <Td className="text-ink">
                       {user.firstName} {user.lastName}
                     </Td>
-                    <Td className="text-muted">{user.email}</Td>
+                    <Td className="text-stone">{user.email}</Td>
                     <Td>
                       <Badge tone={user.role === "admin" ? "gold" : "neutral"}>{user.role}</Badge>
                     </Td>
-                    <Td className={user.membershipTier === "none" ? "text-ash" : "text-gold-light"}>
+                    <Td className={user.membershipTier === "none" ? "text-ash" : "text-gold"}>
                       {TIER_LABEL[user.membershipTier]}
                     </Td>
-                    <Td className="text-muted">{formatDate(user.createdAt)}</Td>
+                    <Td className="text-stone">{formatDate(user.createdAt)}</Td>
                   </tr>
                 ))}
               </tbody>
