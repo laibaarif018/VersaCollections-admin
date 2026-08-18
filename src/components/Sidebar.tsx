@@ -13,7 +13,8 @@ const LINKS = [
   { href: "/products", label: "Products" },
   { href: "/categories", label: "Collections" },
   { href: "/orders", label: "Orders" },
-  { href: "/members", label: "Members" },
+  { href: "/settings", label: "Settings" },
+  { href: "/admins", label: "Administrators" },
 ];
 
 export function Sidebar({ user }: { user: User }) {
@@ -23,14 +24,14 @@ export function Sidebar({ user }: { user: User }) {
 
   return (
     <aside className="glass-shell sticky top-0 z-40 flex h-auto flex-col border-b lg:h-screen lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
-      <div className="px-6 py-6">
+      <div className="px-6 py-5">
         <Link href="/" className="block">
           <p className="font-display text-[0.95rem] uppercase tracking-[0.34em] text-ink">Versa</p>
           <p className="eyebrow mt-1.5">Administration</p>
         </Link>
       </div>
 
-      <nav aria-label="Admin sections" className="px-3 pb-4 lg:flex-1">
+      <nav aria-label="Admin sections" className="px-3 pb-3">
         <ul className="flex flex-wrap gap-1 lg:flex-col">
           {LINKS.map((link) => {
             const active =
@@ -55,11 +56,27 @@ export function Sidebar({ user }: { user: User }) {
         </ul>
       </nav>
 
-      <div className="border-t border-line px-6 py-5">
-        <p className="truncate text-[0.85rem] text-ink">
-          {user.firstName} {user.lastName}
-        </p>
-        <p className="eyebrow mt-1">{user.role}</p>
+      {/* `mt-auto` rather than `flex-1` on the nav above: both push this to the
+          foot of the full-height column, but the spare space belongs to no
+          block in particular, so it sits in the margin instead of inflating
+          the nav's hit area. */}
+      <div className="border-t border-line px-6 py-4 lg:mt-auto">
+        {/* The account block doubles as the way in to the profile page. */}
+        <Link
+          href="/profile"
+          aria-current={pathname.startsWith("/profile") ? "page" : undefined}
+          className="block"
+        >
+          <p
+            className={cn(
+              "truncate text-[0.85rem] transition-colors",
+              pathname.startsWith("/profile") ? "text-gold" : "text-ink hover:text-gold-deep",
+            )}
+          >
+            {user.firstName} {user.lastName}
+          </p>
+          <p className="eyebrow mt-1">{user.role} · Edit profile</p>
+        </Link>
         <button
           type="button"
           disabled={signingOut}
@@ -72,7 +89,7 @@ export function Sidebar({ user }: { user: User }) {
               router.refresh();
             }
           }}
-          className="mt-4 min-h-11 text-[0.68rem] uppercase tracking-[0.2em] text-ash transition-colors hover:text-danger disabled:opacity-50"
+          className="mt-3 min-h-11 text-[0.68rem] uppercase tracking-[0.2em] text-ash transition-colors hover:text-danger disabled:opacity-50"
         >
           {signingOut ? "Signing out…" : "Sign out"}
         </button>

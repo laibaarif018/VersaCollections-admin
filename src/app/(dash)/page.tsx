@@ -13,21 +13,17 @@ interface Stats {
   publishedProducts: number;
   categories: number;
   users: number;
-  members: number;
-  pendingApplications: number;
 }
 
 const ZERO: Stats = {
   totalOrders: 0,
   pendingOrders: 0,
   revenue: 0,
-  currency: "USD",
+  currency: "PKR",
   products: 0,
   publishedProducts: 0,
   categories: 0,
   users: 0,
-  members: 0,
-  pendingApplications: 0,
 };
 
 export default async function DashboardPage() {
@@ -46,7 +42,7 @@ export default async function DashboardPage() {
         <Stat label="Revenue" value={formatPrice(stats.revenue, stats.currency)} note="Excludes cancelled orders" />
         <Stat label="Orders" value={String(stats.totalOrders)} note={`${stats.pendingOrders} awaiting confirmation`} />
         <Stat label="Products" value={String(stats.products)} note={`${stats.publishedProducts} published`} />
-        <Stat label="Members" value={String(stats.members)} note={`${stats.pendingApplications} applications pending`} />
+        <Stat label="Collections" value={String(stats.categories)} note={`${stats.users} customer accounts`} />
       </div>
 
       <section className="mt-12">

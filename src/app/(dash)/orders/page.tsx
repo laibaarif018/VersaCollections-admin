@@ -77,7 +77,14 @@ export default async function OrdersPage({ searchParams }: PageProps<"/orders">)
                     {order.items.reduce((sum, item) => sum + item.quantity, 0)}
                   </Td>
                   <Td>
-                    <Badge tone={statusTone(order.status)}>{formatOrderStatus(order.status)}</Badge>
+                    <span className="flex flex-wrap items-center gap-2">
+                      <Badge tone={statusTone(order.status)}>{formatOrderStatus(order.status)}</Badge>
+                      {/* Surfaced in the list so the queue of orders waiting on
+                          a delivery-charge transfer is scannable at a glance. */}
+                      {order.shipping > 0 && !order.deliveryPaid && (
+                        <Badge tone="warn">Charge unpaid</Badge>
+                      )}
+                    </span>
                   </Td>
                   <Td className="text-right text-ink">{formatPrice(order.total, order.currency)}</Td>
                 </tr>

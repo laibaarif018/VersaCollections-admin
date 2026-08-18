@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { PageTitle } from "@/components/ui";
 import { ProductForm } from "@/components/ProductForm";
 import { api, ApiError } from "@/lib/api";
-import type { Category, Product } from "@/types/api";
+import type { CategoryNode, Product } from "@/types/api";
 
 export const metadata = { title: "Edit Product" };
 
@@ -18,7 +18,7 @@ export default async function EditProductPage({ params }: PageProps<"/products/[
     throw error;
   }
 
-  const categories = await api.get<Category[]>("/categories").catch(() => []);
+  const categories = await api.get<CategoryNode[]>("/categories/tree").catch(() => []);
 
   return (
     <>

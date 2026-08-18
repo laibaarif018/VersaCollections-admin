@@ -49,11 +49,45 @@ async function request<T>(path: string, init: ClientRequestInit = {}): Promise<T
   return payload as T;
 }
 
+/**
+ * Multipart upload. Deliberately does NOT reuse `request`: that sets
+ * `Content-Type: application/json`, and a `FormData` body must be sent with no
+ * Content-Type at all so the browser can add its own multipart boundary.
+ */
+async function upload<T>(
+  path: string,
+  file: File,
+  fields: Record<string, string> = {},
+): Promise<T> {
+  const data = new FormData();
+  data.append("file", file);
+  // Extra multipart fields — `purpose` tells the API which folder to file into.
+  for (const [key, value] of Object.entries(fields)) data.append(key, value);
+
+  const response = await fetch(`${API_URL}${path}`, {
+    method: "POST",
+    credentials: "include",
+    body: data,
+  });
+
+  const text = await response.text();
+  const payload: unknown = text ? JSON.parse(text) : null;
+
+  if (!response.ok) {
+    const raw = (payload as { message?: string | string[] })?.message;
+    const message = Array.isArray(raw) ? raw.join(". ") : (raw ?? "Upload failed.");
+    throw new ClientApiError(response.status, message);
+  }
+
+  return payload as T;
+}
+
 export const clientApi = {
   get: <T>(path: string) => request<T>(path, { method: "GET" }),
   post: <T>(path: string, body?: unknown) => request<T>(path, { method: "POST", body }),
   patch: <T>(path: string, body?: unknown) => request<T>(path, { method: "PATCH", body }),
   delete: <T>(path: string) => request<T>(path, { method: "DELETE" }),
+  upload,
 };
 
 export { API_URL as CLIENT_API_URL };

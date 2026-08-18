@@ -1,14 +1,18 @@
 /**
- * The API speaks in integer minor units. Every price shown to a shopper passes
- * through here — never divide by 100 inline.
+ * The API speaks in integer minor units (paisa). Every price shown to a shopper
+ * passes through here — never divide by 100 inline.
+ *
+ * `narrowSymbol` is what renders "Rs 4,500" rather than "PKR 4,500"; whole
+ * rupee amounts drop the paisa, because nothing here is priced to the paisa.
  */
-export function formatPrice(cents: number, currency = "USD"): string {
-  return new Intl.NumberFormat("en-US", {
+export function formatPrice(minorUnits: number, currency = "PKR"): string {
+  return new Intl.NumberFormat("en-PK", {
     style: "currency",
     currency,
-    minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
+    currencyDisplay: "narrowSymbol",
+    minimumFractionDigits: minorUnits % 100 === 0 ? 0 : 2,
     maximumFractionDigits: 2,
-  }).format(cents / 100);
+  }).format(minorUnits / 100);
 }
 
 export function formatDate(iso: string): string {

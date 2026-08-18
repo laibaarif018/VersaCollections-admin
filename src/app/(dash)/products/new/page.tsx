@@ -1,12 +1,12 @@
 import { PageTitle } from "@/components/ui";
 import { ProductForm } from "@/components/ProductForm";
 import { api } from "@/lib/api";
-import type { Category } from "@/types/api";
+import type { CategoryNode } from "@/types/api";
 
 export const metadata = { title: "New Product" };
 
 export default async function NewProductPage() {
-  const categories = await api.get<Category[]>("/categories").catch(() => []);
+  const categories = await api.get<CategoryNode[]>("/categories/tree").catch(() => []);
 
   return (
     <>

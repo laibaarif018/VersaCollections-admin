@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge, PageTitle, Panel, Td, Th } from "@/components/ui";
 import { OrderStatusControl } from "@/components/OrderStatusControl";
+import { OrderPaymentControl } from "@/components/OrderPaymentControl";
+import { OrderEmails } from "@/components/OrderEmails";
 import { api, ApiError } from "@/lib/api";
 import { formatDate, formatOrderStatus, formatPrice } from "@/lib/format";
 import { statusTone } from "@/lib/order-status";
@@ -62,15 +64,15 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
               <tr>
                 <Td className="text-ash" />
                 <Td className="text-ash" />
-                <Td className="text-right text-ash">Subtotal</Td>
+                <Td className="text-right text-ash">Subtotal — due on delivery</Td>
                 <Td className="text-right text-ink">{formatPrice(order.subtotal, order.currency)}</Td>
               </tr>
               <tr>
                 <Td className="text-ash" />
                 <Td className="text-ash" />
-                <Td className="text-right text-ash">Delivery</Td>
+                <Td className="text-right text-ash">Delivery — paid in advance</Td>
                 <Td className="text-right text-ink">
-                  {order.shipping === 0 ? "Complimentary" : formatPrice(order.shipping, order.currency)}
+                  {order.shipping === 0 ? "Free" : formatPrice(order.shipping, order.currency)}
                 </Td>
               </tr>
               <tr className="border-t border-line">
@@ -86,10 +88,39 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
         </Panel>
 
         <div className="space-y-6">
+          {/* Above Status on purpose: the charge has to be reconciled before
+              the confirm button will do anything. */}
+          <Panel className="px-6 py-7">
+            <h2 className="text-xl text-ink">Delivery charge</h2>
+            <div className="mt-6">
+              <OrderPaymentControl
+                orderId={order.id}
+                amount={order.shipping}
+                currency={order.currency}
+                paid={order.deliveryPaid}
+                paidAt={order.deliveryPaidAt}
+                reference={order.paymentReference}
+              />
+            </div>
+          </Panel>
+
           <Panel className="px-6 py-7">
             <h2 className="text-xl text-ink">Status</h2>
             <div className="mt-6">
-              <OrderStatusControl orderId={order.id} status={order.status} />
+              <OrderStatusControl
+                orderId={order.id}
+                status={order.status}
+                courier={order.courier}
+                trackingNumber={order.trackingNumber}
+              />
+            </div>
+          </Panel>
+
+          <Panel className="px-6 py-7">
+            <h2 className="text-xl text-ink">Emails</h2>
+            <p className="mt-2 text-[0.82rem] text-ash">Sent to {order.email}.</p>
+            <div className="mt-6">
+              <OrderEmails orderId={order.id} emails={order.emails ?? []} />
             </div>
           </Panel>
 
