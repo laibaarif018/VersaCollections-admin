@@ -39,6 +39,12 @@ export interface Category {
    * itself be one.
    */
   parent: string | null;
+  /**
+   * Whether this category is shown on the public storefront. Admin screens
+   * always list every category regardless of this flag, so a collection can
+   * be stocked with products before it's switched on.
+   */
+  isActive: boolean;
 }
 
 /** A top-level collection with its subcategories — `GET /categories/tree`. */

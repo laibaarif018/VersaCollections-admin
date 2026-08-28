@@ -23,6 +23,7 @@ const BLANK = {
   sortOrder: "0",
   /** "" means top level; otherwise the parent collection's id. */
   parent: "",
+  isActive: true,
 };
 
 /**
@@ -68,6 +69,7 @@ export function CategoryManager({ tree }: { tree: CategoryNode[] }) {
         heroImagePublicId: hero[0]?.publicId ?? "",
         sortOrder: parseInt(form.sortOrder || "0", 10),
         parent: form.parent || null,
+        isActive: form.isActive,
       };
       if (editingId) {
         await clientApi.patch(`/categories/${editingId}`, payload);
@@ -100,6 +102,7 @@ export function CategoryManager({ tree }: { tree: CategoryNode[] }) {
       description: category.description,
       sortOrder: String(category.sortOrder),
       parent: category.parent ?? "",
+      isActive: category.isActive,
     });
     // Carry the public id through: saving an edit that never touched the image
     // must not blank it, or the asset is orphaned and can never be re-filed.
@@ -228,6 +231,20 @@ export function CategoryManager({ tree }: { tree: CategoryNode[] }) {
             />
           </Field>
 
+          <label htmlFor="c-active" className="flex items-center gap-2.5 text-[0.9rem] text-ink">
+            <input
+              id="c-active"
+              type="checkbox"
+              checked={form.isActive}
+              onChange={(e) => set("isActive", e.target.checked)}
+            />
+            Active on storefront
+          </label>
+          <p className="-mt-3 text-[0.8rem] text-ash">
+            Off hides this collection from the homepage, nav, footer and /collections — handy
+            for prepping products before a launch. Admin screens still show it either way.
+          </p>
+
           <div>
             <p className="eyebrow mb-2.5">Hero image</p>
             <ImageUploader
@@ -302,9 +319,14 @@ function Row({
   return (
     <tr className="border-b border-line last:border-0">
       <Td>
-        <span className={indented ? "flex items-center gap-2 pl-6" : ""}>
+        <span className={indented ? "flex items-center gap-2 pl-6" : "flex items-center gap-2"}>
           {indented && <span aria-hidden className="text-ash">└</span>}
           <span className={indented ? "text-stone" : "text-ink"}>{category.name}</span>
+          {!category.isActive && (
+            <span className="rounded-full border border-line px-2 py-0.5 text-[0.65rem] uppercase tracking-[0.14em] text-ash">
+              Hidden
+            </span>
+          )}
         </span>
         {category.description && (
           <p className={`mt-1 max-w-md text-[0.8rem] text-ash ${indented ? "pl-8" : ""}`}>
