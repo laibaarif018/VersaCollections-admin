@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button, ErrorNote, Field } from "./ui";
+import { PasswordInput } from "./PasswordInput";
 import { clientApi, ClientApiError } from "@/lib/client-api";
 import type { User } from "@/types/api";
 
@@ -58,13 +59,11 @@ export function AdminLoginForm() {
       </Field>
 
       <Field id="admin-password" label="Password">
-        <input
+        <PasswordInput
           id="admin-password"
-          type="password"
           autoComplete="current-password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="field"
         />
       </Field>
 

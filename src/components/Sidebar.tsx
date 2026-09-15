@@ -13,6 +13,8 @@ const LINKS = [
   { href: "/products", label: "Products" },
   { href: "/categories", label: "Collections" },
   { href: "/orders", label: "Orders" },
+  { href: "/customers", label: "Customers" },
+  { href: "/reviews", label: "Reviews" },
   { href: "/settings", label: "Settings" },
   { href: "/admins", label: "Administrators" },
 ];

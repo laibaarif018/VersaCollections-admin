@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button, ErrorNote, Field, Panel } from "./ui";
+import { PasswordInput } from "./PasswordInput";
 import { clientApi, ClientApiError } from "@/lib/client-api";
 import type { User } from "@/types/api";
 
@@ -167,20 +168,16 @@ function PasswordForm() {
 
           <div className="grid gap-5 sm:grid-cols-2">
             <Field id="pw-new" label="New password" hint={`At least ${MIN_PASSWORD} characters.`}>
-              <input
+              <PasswordInput
                 id="pw-new"
-                type="password"
-                className="field"
                 autoComplete="new-password"
                 value={next}
                 onChange={(event) => setNext(event.target.value)}
               />
             </Field>
             <Field id="pw-confirm" label="Type it again">
-              <input
+              <PasswordInput
                 id="pw-confirm"
-                type="password"
-                className="field"
                 autoComplete="new-password"
                 value={confirm}
                 onChange={(event) => setConfirm(event.target.value)}

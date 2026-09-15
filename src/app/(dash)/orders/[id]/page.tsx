@@ -120,7 +120,11 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
             <h2 className="text-xl text-ink">Emails</h2>
             <p className="mt-2 text-[0.82rem] text-ash">Sent to {order.email}.</p>
             <div className="mt-6">
-              <OrderEmails orderId={order.id} emails={order.emails ?? []} />
+              <OrderEmails
+                orderId={order.id}
+                emails={order.emails ?? []}
+                reminderApplicable={order.shipping > 0 && !order.deliveryPaid}
+              />
             </div>
           </Panel>
 

@@ -15,6 +15,16 @@ export type OrderStatus =
   | "shipped"
   | "delivered"
   | "cancelled";
+export type ReviewStatus = "pending" | "approved" | "rejected";
+
+export interface Address {
+  line1: string;
+  line2?: string;
+  city: string;
+  region?: string;
+  postalCode: string;
+  country: string;
+}
 
 export interface User {
   id: string;
@@ -22,6 +32,7 @@ export interface User {
   firstName: string;
   lastName: string;
   role: Role;
+  addresses: Address[];
   createdAt: string;
 }
 
@@ -100,6 +111,21 @@ export interface Product {
   isExclusive: boolean;
   tags: string[];
   status: ProductStatus;
+  /** Denormalized from approved reviews — 0 when there are none yet. */
+  ratingAverage: number;
+  ratingCount: number;
+}
+
+/** One customer's rating and comment on a product, pending moderation. */
+export interface Review {
+  id: string;
+  product: string | { id: string; name: string; slug: string };
+  reviewerName: string;
+  rating: number;
+  comment: string;
+  verifiedPurchase: boolean;
+  status: ReviewStatus;
+  createdAt: string;
 }
 
 export interface CartLine {
@@ -171,7 +197,13 @@ export interface Order {
   createdAt: string;
 }
 
-export type OrderEmailKind = "placed" | "payment-received" | "confirmed" | "dispatched";
+export type OrderEmailKind =
+  | "placed"
+  | "payment-received"
+  | "payment-reminder"
+  | "confirmed"
+  | "dispatched"
+  | "delivered";
 
 export interface SentEmail {
   kind: OrderEmailKind;

@@ -11,17 +11,16 @@
   --color-canvas: #fafaf9;
   --color-surface: #ffffff;
   --color-ink: #1c1917;
-    --color-stone: #57534e;
+  --color-stone: #57534e;
   --color-ash: #78716c;
   --color-line: #e7e5e4;
-  --color-gold-deep: #854d0e;
-  --color-gold-soft: #d4a94e;
-  --color-gold: #a16207;
-  
+  --color-gold-deep: #92400e;
+  --color-gold-soft: #e3b34f;
+  --color-gold: #b45309;
 
-  --color-ok: #15803d;
-  --color-warn: #a16207;
-  --color-danger: #dc2626;
+  --color-ok: #158740;
+  --color-warn: #c2410c;
+  --color-danger: #e02c2c;
 
   --font-display: var(--font-bodoni), "Didot", serif;
   --font-body: var(--font-jost), system-ui, sans-serif;
